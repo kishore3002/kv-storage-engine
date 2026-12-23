@@ -1,0 +1,6 @@
+*.class
+*.jar
+*.log
+.vscode/
+bin/
+target/
