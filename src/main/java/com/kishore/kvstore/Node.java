@@ -1,12 +1,12 @@
 package com.kishore.kvstore;
 public class Node{
     String key;
-    String value;
+    CacheEntry entry;
     Node prev;
     Node next;
 
-    public Node(String key,String value){
+    public Node(String key,CacheEntry entry){
         this.key = key;
-        this.value = value;
+        this.entry = entry;
     }
 }

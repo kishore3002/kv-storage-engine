@@ -4,7 +4,7 @@ A lightweight, Redis-inspired in-memory key-value storage engine built from scra
 
 ## Architecture & Progress
 - [x] **Day 1:** O(1) LRU Cache eviction (`HashMap` + Doubly Linked List)
-- [ ] **Day 2:** Storage Engine & TTL Key Expiration (Lazy + Background Cleaner)
+- [x] **Day 2:** Storage Engine & TTL Key Expiration (Lazy + Background Cleaner)
 - [ ] **Day 3:** Thread Safety (`ReentrantReadWriteLock`)
 - [ ] **Day 4:** Crash Recovery via Append-Only Write-Ahead Log (WAL)
 - [ ] **Day 5:** Multi-Threaded TCP Server (`ServerSocket` + `ExecutorService`)

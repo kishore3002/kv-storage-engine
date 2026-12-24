@@ -1,6 +1,8 @@
 package com.kishore.kvstore;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 public class LRUCache {
     private Map<String,Node> map;
     private int capacity;
@@ -16,20 +18,20 @@ public class LRUCache {
         tail.prev = head;
     }
 
-    public String get(String key){
+    public CacheEntry get(String key){
         if(!map.containsKey(key)){
             return null;
         }
         Node node = map.get(key);
         removeNode(node);
         addToFront(node);
-        return node.value;
+        return node.entry;
     }
 
-    public void put(String key,String value){
+    public void put(String key,CacheEntry entry){
         if(map.containsKey(key)){
             Node existing = map.get(key);
-            existing.value = value;
+            existing.entry = entry;
             removeNode(existing);
             addToFront(existing);
             return;
@@ -40,7 +42,7 @@ public class LRUCache {
             removeNode(lru);
             map.remove(lru.key);
         }
-        Node node = new Node(key,value);
+        Node node = new Node(key,entry);
         addToFront(node);
         map.put(key,node);
     }
@@ -57,6 +59,10 @@ public class LRUCache {
 
     public int size(){
         return map.size();
+    }
+
+    public List<String> getAllKeys(){
+        return new ArrayList<>(map.keySet());
     }
 
     private void removeNode(Node node){
