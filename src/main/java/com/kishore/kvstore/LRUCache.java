@@ -28,6 +28,12 @@ public class LRUCache {
         return node.entry;
     }
 
+    // Reads entry without changing its LRU position (used by background cleaner & containskey)
+     public CacheEntry peek(String key){
+        Node node = map.get(key);
+        return (node!=null)?node.entry : null;
+    }
+
     public void put(String key,CacheEntry entry){
         if(map.containsKey(key)){
             Node existing = map.get(key);
@@ -79,6 +85,8 @@ public class LRUCache {
         node.next = nextNode;
         nextNode.prev = node;
     }
+
+   
 
 
 
